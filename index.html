@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unpro-10TKJ 2 - Hotspot</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,#0d1b2a,#1b2838);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:15px}
+        .container{width:400px;background:linear-gradient(180deg,#1a2a3a,#0d1b2a);border-radius:25px;padding:25px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid #2a3a4a;text-align:center}
+        .logo{font-size:50px;margin-bottom:10px;animation:float 3s infinite}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        .title{font-size:24px;font-weight:900;background:linear-gradient(135deg,#00d4ff,#0088cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px}
+        .subtitle{font-size:11px;color:#5a7a8a;margin-bottom:20px;letter-spacing:2px}
+        .info-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:15px;margin-bottom:20px;text-align:left}
+        .info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px;color:#8aa}
+        .info-row:last-child{border:none}.info-row span{color:#0af;font-weight:bold}
+        .price-box{display:flex;gap:10px;margin-bottom:20px}
+        .price-card{flex:1;background:rgba(0,170,255,.05);border:1px solid rgba(0,170,255,.2);border-radius:15px;padding:15px 10px;cursor:pointer;transition:.2s}
+        .price-card.active{background:rgba(0,170,255,.15);border-color:#0af;box-shadow:0 0 20px rgba(0,170,255,.2)}
+        .price-card .amount{font-size:20px;font-weight:bold;color:#0af}
+        .price-card .durasi{font-size:10px;color:#5a7a8a;margin-top:3px}
+        .input-group{margin-bottom:15px}
+        .input-group input{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#fff;font-size:16px;text-align:center;font-weight:bold;letter-spacing:3px;outline:none}
+        .input-group input:focus{border-color:#0af;box-shadow:0 0 15px rgba(0,170,255,.2)}
+        .btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;transition:.2s;margin-bottom:10px}
+        .btn-connect{background:linear-gradient(135deg,#00d4ff,#0088cc);color:#fff;box-shadow:0 5px 0 #006699}
+        .btn-connect:active{transform:translateY(3px);box-shadow:0 2px 0 #006699}
+        .btn-buy{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);color:#0af}
+        .btn-danger{background:#f44;color:#fff}
+        .footer{font-size:10px;color:#5a7a8a;margin-top:15px}.footer span{color:#0af}
+
+        .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);justify-content:center;align-items:center;z-index:100}
+        .modal.show{display:flex}
+        .modal-box{background:#1a2a3a;border-radius:20px;padding:25px;text-align:center;width:350px;border:1px solid #2a3a4a}
+        .modal-box .success-icon{font-size:60px;margin-bottom:10px}
+        .modal-box h3{color:#0af;margin-bottom:5px}
+        .modal-box .voucher-code{font-size:24px;font-weight:bold;color:#ffd700;letter-spacing:5px;margin:10px 0}
+        .modal-box .btn-close{margin-top:15px;padding:10px 30px;border:none;border-radius:20px;background:#0af;color:#fff;font-weight:bold;cursor:pointer}
+
+        .connected-box{display:none;text-align:center;padding:20px}
+        .connected-box .wifi-icon{font-size:60px;animation:pulse 1s infinite}
+        @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+        .connected-box h2{color:#0f0;margin:10px 0}
+        .connected-box .info{color:#fff;font-size:14px}
+        .connected-box .timer{font-size:12px;color:#ffd700;margin-top:5px}
+
+        .admin-panel{display:none;color:#fff}
+        .admin-panel h1{color:#0af;text-align:center;margin:15px 0;font-size:18px}
+        .stat-big{font-size:36px;font-weight:bold;color:#ffd700;text-align:center}
+        .stat-label{font-size:11px;color:#888;text-align:center}
+        table{width:100%;border-collapse:collapse;margin-top:10px}
+        th,td{padding:8px;text-align:left;font-size:11px;border-bottom:1px solid #1a1a2e}
+        th{color:#0af}td{color:#ccc}
+
+        .nav-btns{display:flex;gap:5px;margin-bottom:10px}
+        .nav-btn{flex:1;padding:8px;border:none;border-radius:8px;font-size:10px;cursor:pointer;font-weight:bold;background:#1a2a3a;color:#888;border:1px solid #2a3a4a}
+        .nav-btn.active{background:#0af;color:#fff;border-color:#0af}
+    </style>
+</head>
+<body>
+
+<!-- NAVIGASI -->
+<div class="nav-btns" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;width:400px;padding:0 15px;">
+    <button class="nav-btn active" id="navUser" onclick="showPage('user')">👤 Login</button>
+    <button class="nav-btn" id="navAdmin" onclick="showPage('admin')">📊 Admin</button>
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="userPage">
+    <div class="logo">📶</div>
+    <div class="title">Unpro-10TKJ 2</div>
+    <div class="subtitle">★ HOTSPOT PREMIUM ★</div>
+
+    <div class="info-box">
+        <div class="info-row">🌐 SSID <span>Unpro-10TKJ 2</span></div>
+        <div class="info-row">📡 Status <span style="color:#0f0;">● Online</span></div>
+        <div class="info-row">👥 Pengguna <span id="userCount">0</span></div>
+        <div class="info-row">⚡ Kecepatan <span>Up to 50 Mbps</span></div>
+    </div>
+
+    <div class="price-box">
+        <div class="price-card active" id="pilih1" onclick="pilihPaket(1)">
+            <div class="amount">Rp2.000</div>
+            <div class="durasi">⏱️ 1 Jam</div>
+        </div>
+        <div class="price-card" id="pilih2" onclick="pilihPaket(2)">
+            <div class="amount">Rp5.000</div>
+            <div class="durasi">⏱️ 5 Jam</div>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="voucherInput" placeholder="Masukkan Kode Voucher" maxlength="12">
+    </div>
+
+    <button class="btn btn-connect" onclick="connect()">🔓 CONNECT</button>
+    <button class="btn btn-buy" onclick="beliVoucher()">🛒 BELI VOUCHER</button>
+
+    <div class="footer">Butuh bantuan? Hubungi Admin: <span>+62 812-xxxx-xxxx</span></div>
+</div>
+
+<!-- CONNECTED PAGE -->
+<div class="connected-box" id="connectedPage">
+    <div class="wifi-icon">📶</div>
+    <h2>✅ TERHUBUNG!</h2>
+    <div class="info">Selamat! Kamu terhubung ke <b>Unpro-10TKJ 2</b></div>
+    <div class="timer" id="timerDisplay">Sisa waktu: 1 jam 0 menit</div>
+    <p style="color:#5a7a8a;font-size:10px;margin-top:15px;">Silakan buka Google atau aplikasi lainnya</p>
+    <button class="btn btn-danger" onclick="location.reload()" style="margin-top:20px;width:200px;">🔌 LOGOUT</button>
+</div>
+
+<!-- MODAL BELI -->
+<div class="modal" id="modalBeli">
+    <div class="modal-box">
+        <div class="success-icon">🎫</div>
+        <h3>Voucher Dibuat!</h3>
+        <p style="color:#aaa;font-size:12px;">Gunakan kode ini untuk login:</p>
+        <div class="voucher-code" id="kodeVoucher">UNPRO-XXX</div>
+        <p style="color:#aaa;font-size:11px;" id="paketVoucher">Paket 1 Jam • Rp2.000</p>
+        <button class="btn-close" onclick="tutupModal()">✅ OK, SAYA CATAT</button>
+    </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="container admin-panel" id="adminPage">
+    <h1>📊 Admin Dashboard</h1>
+
+    <div style="background:#1a1a2e;border-radius:15px;padding:15px;margin:10px 0;border:1px solid #2a3a4e;">
+        <h3 style="color:#0af;margin-bottom:10px;">💰 Total Pendapatan</h3>
+        <div class="stat-big" id="revenue">Rp0</div>
+        <div class="stat-label">Pendapatan kotor</div>
+    </div>
+
+    <div style="background:#1a1a2e;border-radius:15px;padding:15px;margin:10px 0;border:1px solid #2a3a4e;">
+        <h3 style="color:#0af;margin-bottom:10px;">📦 Ringkasan</h3>
+        <table>
+            <tr><th>Keterangan</th><th>Jumlah</th></tr>
+            <tr><td>🎫 Voucher Terjual</td><td id="sold">0</td></tr>
+            <tr><td>👥 User Aktif</td><td id="active">0</td></tr>
+            <tr><td>🕐 User Expired</td><td id="expired">0</td></tr>
+        </table>
+    </div>
+
+    <div style="background:#1a1a2e;border-radius:15px;padding:15px;margin:10px 0;border:1px solid #2a3a4e;">
+        <h3 style="color:#0af;margin-bottom:10px;">📋 User Terhubung</h3>
+        <div id="userList"><p style="color:#888;font-size:11px;">Loading...</p></div>
+    </div>
+
+    <button class="btn btn-connect" onclick="loadAdmin()">🔄 REFRESH</button>
+    <button class="btn btn-danger" onclick="resetData()">🗑 RESET DATA</button>
+</div>
+
+<script>
+// ==================== DATA & FUNGSI LENGKAP ====================
+let data={users:[],revenue:0,vouchersSold:0};
+let vouchers={
+    'UNPRO001':{durasi:60,pakai:false,nama:'1 Jam'},
+    'UNPRO002':{durasi:60,pakai:false,nama:'1 Jam'},
+    'UNPRO003':{durasi:300,pakai:false,nama:'5 Jam'},
+    'UNPRO004':{durasi:60,pakai:false,nama:'1 Jam'},
+    'UNPRO005':{durasi:300,pakai:false,nama:'5 Jam'},
+    'FREE001':{durasi:15,pakai:false,nama:'Gratis 15 Menit'},
+    'ADMIN001':{durasi:1440,pakai:false,nama:'Admin Full Day'},
+};
+let paketDipilih=1,timerInterval;
+
+data=JSON.parse(localStorage.getItem('hsData')||JSON.stringify(data));
+function saveData(){localStorage.setItem('hsData',JSON.stringify(data))}
+
+function showPage(p){
+    document.getElementById('userPage').style.display=p==='user'?'block':'none';
+    document.getElementById('adminPage').style.display=p==='admin'?'block':'none';
+    document.getElementById('navUser').classList.toggle('active',p==='user');
+    document.getElementById('navAdmin').classList.toggle('active',p==='admin');
+    if(p==='admin')loadAdmin();
+}
+
+function pilihPaket(n){
+    paketDipilih=n;
+    document.getElementById('pilih1').classList.remove('active');
+    document.getElementById('pilih2').classList.remove('active');
+    document.getElementById('pilih'+n).classList.add('active');
+}
+
+function beliVoucher(){
+    let kode='UNPRO'+String(Math.floor(Math.random()*900)+100);
+    let durasi=paketDipilih===1?60:300;
+    let nama=paketDipilih===1?'1 Jam':'5 Jam';
+    let harga=paketDipilih===1?2000:5000;
+    vouchers[kode]={durasi:durasi,pakai:false,nama:nama};
+    data.revenue+=harga;
+    data.vouchersSold++;
+    saveData();
+    document.getElementById('kodeVoucher').textContent=kode;
+    document.getElementById('paketVoucher').textContent='Paket '+nama+' • Rp'+harga.toLocaleString();
+    document.getElementById('modalBeli').classList.add('show');
+}
+
+function tutupModal(){
+    document.getElementById('modalBeli').classList.remove('show');
+    document.getElementById('voucherInput').value=document.getElementById('kodeVoucher').textContent;
+}
+
+function connect(){
+    let kode=document.getElementById('voucherInput').value.trim().toUpperCase();
+    if(!kode){alert('Masukkan kode voucher!');return;}
+    if(vouchers[kode]){
+        if(vouchers[kode].pakai){alert('⚠️ Voucher sudah dipakai!');return;}
+        vouchers[kode].pakai=true;
+        let durasi=vouchers[kode].durasi;
+        data.users.push({id:Date.now(),device:'User-'+Math.floor(Math.random()*1000),expire:Date.now()+durasi*60000,voucher:kode});
+        saveData();
+        document.getElementById('userPage').style.display='none';
+        document.getElementById('connectedPage').style.display='block';
+        let sisa=durasi*60;
+        updateTimer(sisa);
+        clearInterval(timerInterval);
+        timerInterval=setInterval(()=>{sisa--;if(sisa<=0){clearInterval(timerInterval);alert('⏰ WAKTU HABIS!');location.reload();}updateTimer(sisa);},1000);
+    }else{alert('❌ Voucher tidak valid!')}
+}
+
+function updateTimer(sisa){
+    let j=Math.floor(sisa/3600),m=Math.floor((sisa%3600)/60),d=sisa%60;
+    document.getElementById('timerDisplay').textContent='Sisa waktu: '+(j>0?j+' jam ':'')+m+' menit '+d+' detik';
+}
+
+function loadAdmin(){
+    data=JSON.parse(localStorage.getItem('hsData')||JSON.stringify(data));
+    let now=Date.now();
+    data.users=data.users.filter(u=>u.expire>now);
+    saveData();
+    let active=data.users;
+    document.getElementById('revenue').textContent='Rp'+data.revenue.toLocaleString();
+    document.getElementById('sold').textContent=data.vouchersSold;
+    document.getElementById('active').textContent=active.length;
+    document.getElementById('userCount').textContent=active.length;
+    let html='';
+    active.forEach(u=>{
+        let sisa=Math.max(0,Math.floor((u.expire-now)/1000));
+        let m=Math.floor(sisa/60),d=sisa%60;
+        html+='<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #1a1a2e;font-size:11px;">';
+        html+='<span>📱 '+u.device+'</span><span style="color:#0f0;">⏱️ '+m+'m '+d+'s</span></div>';
+    });
+    if(!html)html='<p style="color:#888;font-size:11px;">Tidak ada user aktif</p>';
+    document.getElementById('userList').innerHTML=html;
+}
+
+function resetData(){
+    if(confirm('Yakin hapus semua data?')){data={users:[],revenue:0,vouchersSold:0};saveData();loadAdmin();}
+}
+
+setInterval(loadAdmin,5000);
+loadAdmin();
+</script>
+</body>
+</html>
